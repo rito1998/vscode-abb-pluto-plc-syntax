@@ -4,6 +4,10 @@ All notable changes to the "vscode-abb-pluto-plc-syntax" extension will be docum
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [0.1.5]
+
+- Publisher name set to rktr1998 (must match VS Code Marketplace ID)
+
 ## [0.1.4]
 
 ### Added

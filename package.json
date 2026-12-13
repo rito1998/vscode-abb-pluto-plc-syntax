@@ -2,12 +2,12 @@
   "name": "vscode-abb-pluto-plc-syntax",
   "displayName": "ABB Pluto PLC Syntax Highlighting",
   "description": "Partial syntax highlighting support for ABB Safety PLC Pluto Manager .sps/.fps files.\nThis extension is based on the public documentation available on the ABB website.",
-  "publisher": "rito1998",
+  "publisher": "rktr1998",
   "repository": {
     "type": "git",
     "url": "https://github.com/rito1998/vscode-abb-pluto-plc-syntax"
   },
-  "version": "0.1.4",
+  "version": "0.1.5",
   "engines": {
     "vscode": "^1.102.0"
   },
