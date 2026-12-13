@@ -12,32 +12,30 @@
       "include": "#keywords"
     },
     {
-      "include": "#idfix"
+      "include": "#functions"
+    },
+    {
+      "include": "#sequences"
     },
     {
       "include": "#plcvariables"
     },
     {
-      "include": "#variables"
+      "include": "#operators"
     },
     {
       "include": "#strings"
     },
     {
       "include": "#numbers"
+    },
+    {
+      "include": "#variables"
     }
   ],
   "repository": {
     "comments": {
       "patterns": [
-        {
-          "name": "keyword.control.directive.sps",
-          "match": "#[A-Za-z_][A-Za-z0-9_]*"
-        },
-        {
-          "name": "variable.language.special.sps",
-          "match": "\\$[A-Za-z_][A-Za-z0-9_]*"
-        },
         {
           "name": "comment.line.semicolon.sps",
           "match": ";.*$"
@@ -47,17 +45,41 @@
     "directives": {
       "patterns": [
         {
-          "name": "keyword.control.include.sps",
-          "match": "\\b#Include\\b"
+          "name": "meta.preprocessor.include.sps",
+          "begin": "(?i:#Include)\\b",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.control.include.sps"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "name": "string.quoted.include.sps",
+              "begin": "\"",
+              "end": "\""
+            },
+            {
+              "name": "string.quoted.include.sps",
+              "begin": "<",
+              "end": ">"
+            },
+            {
+              "include": "#comments"
+            }
+          ]
         },
         {
-          "name": "string.quoted.include.sps",
-          "begin": "(?<=#Include\\s+)[\"<]",
-          "end": "[\">]"
+          "name": "keyword.control.directive.sps",
+          "match": "^\\s*!|^\\s*\\$[A-Za-z_][A-Za-z0-9_]*"
+        },
+        {
+          "name": "keyword.other.directive.sps",
+          "match": "(?i:\\b(?:id_pluto(?:_double|_asi|_b42_asi)?|pgm_pluto)\\b)"
         },
         {
           "name": "keyword.control.export.sps",
-          "match": "\\bExport\\b"
+          "match": "(?i:\\bExport\\b)"
         }
       ]
     },
@@ -65,55 +87,91 @@
       "patterns": [
         {
           "name": "keyword.special.pmver.sps",
-          "match": "\\bpmver\\b"
+          "match": "(?i:\\bpmver\\b)"
         },
         {
           "name": "keyword.other.sps",
-          "match": "\\b(?:Export|Static|Non_Inv|No_Filt|A_Pulse|B_Pulse|C_Pulse|OPT_R|OPT_S|Pgm_Pluto|Instruction_Set_3)\\b"
+          "match": "(?i:\\b(?:Static|Non_Inv|No_Filt|A_Pulse|B_Pulse|C_Pulse|OPT_R|OPT_S|Instruction_Set_3)\\b)"
         }
       ]
     },
-    "idfix": {
+    "functions": {
       "patterns": [
         {
-          "name": "constant.numeric.idfix.sps",
-          "match": "\\b[0-9A-F]{12}\\b"
+          "name": "support.function.sps",
+          "match": "(?i:\\b(?:P|TON|TPS|TOF|S|R|T|J)\\b)(?=\\s*\\()"
+        }
+      ]
+    },
+    "sequences": {
+      "patterns": [
+        {
+          "name": "variable.language.sequence.sps",
+          "match": "(?i:\\bS\\d+\\.\\d+_\\d+\\b)"
         }
       ]
     },
     "plcvariables": {
       "patterns": [
         {
+          "name": "variable.language.double-register.sps",
+          "match": "(?i:\\bDR\\d+\\.\\d+(?:\\.(?:Lo|Hi))?\\b)"
+        },
+        {
+          "name": "variable.language.global-memory.sps",
+          "match": "(?i:\\bGM\\d+\\.\\d+\\b)"
+        },
+        {
+          "name": "variable.language.system-memory.sps",
+          "match": "(?i:\\bSM\\d+\\.\\d+\\b)"
+        },
+        {
+          "name": "variable.language.system-register.sps",
+          "match": "(?i:\\bSR\\d+\\.\\d+\\b)"
+        },
+        {
+          "name": "variable.language.io.sps",
+          "match": "(?i:\\bIQ\\d+\\.\\d+\\b)"
+        },
+        {
           "name": "variable.language.input.sps",
-          "match": "\\bI\\d+\\.\\d+\\b"
+          "match": "(?i:\\bI\\d+\\.\\d+\\b)"
         },
         {
           "name": "variable.language.output.sps",
-          "match": "\\bQ\\d+\\.\\d+\\b"
-        },
-        {
-          "name": "variable.language.globalmemory.sps",
-          "match": "\\bGM\\d+\\.\\d+\\b"
+          "match": "(?i:\\bQ\\d+\\.\\d+\\b)"
         },
         {
           "name": "variable.language.memory.sps",
-          "match": "\\bM\\d+\\.\\d+\\b"
+          "match": "(?i:\\bM\\d+\\.\\d+\\b)"
         },
         {
           "name": "variable.language.register.sps",
-          "match": "\\bR\\d+\\.\\d+\\b"
+          "match": "(?i:\\bR\\d+\\.\\d+(?:\\.\\d+)?\\b)"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.sps",
+          "match": "(?:\\+\\+|--|\\+=|-=|\\*=|/=|<=|>=|[=+*/<>-])"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.timer.sps",
+          "match": "(?i:\\b\\d+s\\d+\\b)"
         },
         {
-          "name": "variable.language.doubleregister.sps",
-          "match": "\\bDR\\d+\\.\\d+\\.\\d+\\b"
+          "name": "constant.numeric.idfix.sps",
+          "match": "(?i:\\b[0-9a-f]{12}\\b)"
         },
         {
-          "name": "variable.language.systemmemory.sps",
-          "match": "\\bSM\\d+\\.\\d+\\b"
-        },
-        {
-          "name": "variable.language.systemregister.sps",
-          "match": "\\bSR\\d+\\.\\d+\\b"
+          "name": "constant.numeric.sps",
+          "match": "\\b\\d+(?:\\.\\d+)?\\b"
         }
       ]
     },
@@ -121,7 +179,7 @@
       "patterns": [
         {
           "name": "variable.other.sps",
-          "match": "\\b[A-Za-z][A-Za-z0-9_\\.]*\\b"
+          "match": "(?<![\\p{L}\\p{N}_.])\\p{L}[\\p{L}\\p{N}_.]*(?![\\p{L}\\p{N}_.])"
         }
       ]
     },

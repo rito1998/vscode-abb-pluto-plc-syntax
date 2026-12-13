@@ -3,3 +3,10 @@
 All notable changes to the "vscode-abb-pluto-plc-syntax" extension will be documented in this file.
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
+
+## [0.1.4]
+
+### Added
+
+- Expanded syntax highlighting based on ABB Pluto Programming Manual v14C, including declarations, I/O and memory addresses, sequences, built-in instructions, operators, numeric literals, and case-insensitive keywords.
+- Support for Unicode letters in symbolic variable names and editor word selection.
