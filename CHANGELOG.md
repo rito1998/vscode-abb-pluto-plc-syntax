@@ -4,6 +4,14 @@ All notable changes to the "vscode-abb-pluto-plc-syntax" extension will be docum
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [0.2.0]
+
+### Added
+
+- Hover information and Go to Definition for declared symbolic names, including multiple matching declarations.
+- Hover documentation for the `SM<number>.12` division-by-zero system memory bit.
+- Warnings for unmatched parentheses in program text.
+
 ## [0.1.5]
 
 - Publisher name set to rktr1998 (must match VS Code Marketplace ID)
