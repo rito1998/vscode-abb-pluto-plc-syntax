@@ -99,7 +99,7 @@
       "patterns": [
         {
           "name": "support.function.sps",
-          "match": "(?i:\\b(?:P|TON|TPS|TOF|S|R|T|J)\\b)(?=\\s*\\()"
+          "match": "(?i:\\b[\\p{L}_][\\p{L}\\p{N}_.]*)(?=\\s*\\()"
         }
       ]
     },

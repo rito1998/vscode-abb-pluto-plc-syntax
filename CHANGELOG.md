@@ -4,9 +4,12 @@ All notable changes to the "vscode-abb-pluto-plc-syntax" extension will be docum
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
-## [0.2.0]
+## [0.2.1]
 
-### Added
+- Hover documentation for function blocks in ABB's `Func06.fps` library.
+- Distinct highlighting and hover documentation for function calls and built-in PLC instructions.
+
+## [0.2.0]
 
 - Hover information and Go to Definition for declared symbolic names, including multiple matching declarations.
 - Hover documentation for the `SM<number>.12` division-by-zero system memory bit.
@@ -17,8 +20,6 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 - Publisher name set to rktr1998 (must match VS Code Marketplace ID)
 
 ## [0.1.4]
-
-### Added
 
 - Expanded syntax highlighting based on ABB Pluto Programming Manual v14C, including declarations, I/O and memory addresses, sequences, built-in instructions, operators, numeric literals, and case-insensitive keywords.
 - Support for Unicode letters in symbolic variable names and editor word selection.
