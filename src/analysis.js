@@ -1,5 +1,7 @@
 'use strict';
 
+const functionDocs = require('./function-docs');
+
 const addressPattern = '(?:IQ|GM|SM|SR|DR|I|Q|M|R)\\d+\\.\\d+(?:\\.(?:\\d+|Lo|Hi))?';
 const declarationPattern = new RegExp(
   '^\\s*!\\s*(' + addressPattern + ')\\s*=\\s*([\\p{L}_][\\p{L}\\p{N}_.]*)\\s*(?:;\\s*(.*))?$',
@@ -106,6 +108,15 @@ function hoverAt(analysis, lineNumber, character) {
   }
   const definitions = analysis.symbols.get(word.toLocaleUpperCase('en-US'));
   if (definitions) return { start, end, kind: 'symbol', word, definitions };
+  const functionDoc = functionDocs.get(word.toLocaleUpperCase('en-US'));
+  if (functionDoc) {
+    return {
+      start, end, kind: 'function', word,
+      description: functionDoc.description,
+      reference: functionDoc.reference ||
+        `ABB Pluto Safety-PLC Description of Function Blocks, Func06.fps (English v9A), p. ${functionDoc.page}.`
+    };
+  }
   return undefined;
 }
 

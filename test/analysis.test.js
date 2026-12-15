@@ -37,6 +37,31 @@ test('provides a hover only for the documented system memory bit', () => {
   assert.equal(hoverAt(result, 1, 3), undefined);
 });
 
+test('provides case-insensitive documentation for Func06 library functions', () => {
+  const result = analyze('Safety=tc1sim(In1, In2)\nOther=NotAFunction');
+  const hover = hoverAt(result, 0, 10);
+  assert.equal(hover.kind, 'function');
+  assert.equal(hover.word, 'tc1sim');
+  assert.match(hover.description, /simultaneous activation within DeltaTime/);
+  assert.match(hover.reference, /Func06\.fps.*p\. 9/);
+  assert.equal(hoverAt(result, 1, 8), undefined);
+});
+
+test('prefers a declared symbol over a library function with the same name', () => {
+  const result = analyze('! I1.0=TC1SIM ; Local symbol\nTC1SIM=I1.0');
+  assert.equal(hoverAt(result, 1, 2).kind, 'symbol');
+});
+
+test('documents built-in timer and reset instructions', () => {
+  const result = analyze('Q0.0=I0.0*TON(2s0)\nR(Q0.0)=I0.1');
+  const timer = hoverAt(result, 0, 10);
+  const reset = hoverAt(result, 1, 0);
+  assert.match(timer.description, /On-delay timer/);
+  assert.match(timer.reference, /Programming Manual.*p\. 102/);
+  assert.match(reset.description, /Resets a latched output or memory/);
+  assert.match(reset.reference, /pp\. 100, 109/);
+});
+
 test('detects unmatched parentheses while ignoring comments, strings and directives', () => {
   const result = analyze([
     '#Include <test(.fps>',

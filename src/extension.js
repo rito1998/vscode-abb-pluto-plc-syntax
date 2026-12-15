@@ -46,6 +46,10 @@ function register(vscode, context) {
           markdown.appendText(result.description);
           markdown.appendMarkdown('\n\n');
           markdown.appendText(result.reference);
+        } else if (result.kind === 'function') {
+          markdown.appendText(result.description);
+          markdown.appendMarkdown('\n\n');
+          markdown.appendText(result.reference);
         } else {
           for (const definition of result.definitions) {
             markdown.appendText(`Address: ${definition.address} (line ${definition.line + 1})`);

@@ -87,6 +87,14 @@ test('registers, updates, and clears language features with document lifecycle',
     new Location(uri, new Range(0, 7, 0, 13)),
     new Location(uri, new Range(1, 7, 1, 13))
   ]);
+  text = 'TC1SIM';
+  document.version++;
+  events.change({ document });
+  const functionHover = provider.provideHover(document, { line: 0, character: 2 });
+  assert.ok(functionHover.contents.parts.some(part =>
+    part[0] === 'text' && part[1].includes('simultaneous activation within DeltaTime')));
+  assert.ok(functionHover.contents.parts.some(part =>
+    part[0] === 'text' && part[1].includes('Func06.fps')));
   events.close(document);
   assert.equal(published.has(uri.toString()), false);
   assert.equal(context.subscriptions.length, 6);
